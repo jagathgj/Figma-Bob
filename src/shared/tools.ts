@@ -45,6 +45,12 @@ const color = z
   .describe("Hex colour, #RRGGBB or #RRGGBBAA");
 const enc = encodeURIComponent;
 
+/** Accepts a Figma URL or a bare id and returns the id that follows `/<segment>/` (e.g. "project", "team"). */
+function idFromUrl(value: string, segment: string): string {
+  const match = new RegExp(`/${segment}/(\\d+)`).exec(value);
+  return match?.[1] ?? value.trim();
+}
+
 // ---------------------------------------------------------------------------
 // REST API tools
 // ---------------------------------------------------------------------------
@@ -164,6 +170,55 @@ const restTools: ToolDef[] = [
     z.object({ fileKey, devResourceId: z.string().min(1) }),
     ({ fileKey, devResourceId }, d) =>
       d.rest("DELETE", `/v1/files/${enc(fileKey)}/dev_resources/${enc(devResourceId)}`)
+  ),
+  defineTool(
+    "figma_get_file_components",
+    "List the published components and component sets of a library file (REST API, requires library_content:read scope). Use a main file key, not a branch key.",
+    true,
+    z.object({ fileKey }),
+    async ({ fileKey }, d) => {
+      const [components, componentSets] = await Promise.all([
+        d.rest("GET", `/v1/files/${enc(fileKey)}/components`),
+        d.rest("GET", `/v1/files/${enc(fileKey)}/component_sets`),
+      ]);
+      return { components, componentSets };
+    }
+  ),
+  defineTool(
+    "figma_get_file_styles",
+    "List the published styles (colour, text, effect, grid) of a library file (REST API, requires library_content:read scope). Use a main file key, not a branch key.",
+    true,
+    z.object({ fileKey }),
+    ({ fileKey }, d) => d.rest("GET", `/v1/files/${enc(fileKey)}/styles`)
+  ),
+  defineTool(
+    "figma_get_file_versions",
+    "List the version history of a file (REST API, requires file_versions:read scope).",
+    true,
+    z.object({ fileKey }),
+    ({ fileKey }, d) => d.rest("GET", `/v1/files/${enc(fileKey)}/versions`)
+  ),
+  defineTool(
+    "figma_list_folder_files",
+    "List the files in a Figma folder (project). Accepts a folder URL (figma.com/files/.../project/123/...) or the folder id (REST API, requires folders:read scope).",
+    true,
+    z.object({ folder: z.string().min(1).describe("Folder URL or folder id") }),
+    ({ folder }, d) => d.rest("GET", `/v2/folders/${enc(idFromUrl(folder, "project"))}/files`)
+  ),
+  defineTool(
+    "figma_list_team_library",
+    "List the published components, component sets or styles of a team library. Accepts a team URL (figma.com/files/.../team/123/...) or the team id (REST API, requires team_library_content:read scope). Paginated: pass the `after` cursor from the previous response to get the next page.",
+    true,
+    z.object({
+      team: z.string().min(1).describe("Team URL or team id"),
+      kind: z.enum(["components", "component_sets", "styles"]),
+      pageSize: z.number().int().min(1).max(1000).optional().describe("Items per page (default 30)"),
+      after: z.number().int().optional().describe("Cursor from the previous response"),
+    }),
+    ({ team, kind, pageSize, after }, d) =>
+      d.rest("GET", `/v1/teams/${enc(idFromUrl(team, "team"))}/${kind}`, {
+        query: { page_size: pageSize, after },
+      })
   ),
 ];
 

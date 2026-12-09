@@ -16,7 +16,7 @@ Each step shows a live status. The status bar item at the bottom right also show
 
 | Needs | What |
 |---|---|
-| Token only | Read files and nodes, export images, read and post comments, read variables, manage Dev Mode links. Writing variables needs a Figma Enterprise plan. |
+| Token only | Read files and nodes, export images, read and post comments, read variables, manage Dev Mode links, list published components and styles, read version history, list files in a folder. Writing variables needs a Figma Enterprise plan. |
 | Token and plugin | Create, change, duplicate and delete frames, rectangles, ellipses and text on the canvas. Undo with Cmd+Z in Figma. |
 
 ## Token scopes
@@ -28,6 +28,10 @@ Each step shows a live status. The status bar item at the bottom right also show
 | `file_comments:read` / `file_comments:write` | Reading, posting and deleting comments |
 | `file_dev_resources:read` / `file_dev_resources:write` | Dev Mode links |
 | `file_variables:read` / `file_variables:write` | Variables (Enterprise plan only) |
+| `library_content:read` | Published components and styles of a file |
+| `team_library_content:read` | Published components and styles of a team |
+| `file_versions:read` | Version history |
+| `folders:read` | Files in a folder |
 
 Canvas editing goes through the plugin and needs no scope. Tick only what you need. A tool whose scope is missing returns a clear Figma error.
 

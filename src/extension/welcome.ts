@@ -18,6 +18,10 @@ export const SCOPES: Scope[] = [
   { name: "file_dev_resources:write", why: "Add and remove Dev Mode links", required: false },
   { name: "file_variables:read", why: "Read variables", required: false, note: "Enterprise plan only" },
   { name: "file_variables:write", why: "Change variables", required: false, note: "Enterprise plan only" },
+  { name: "library_content:read", why: "List published components and styles of a file", required: false },
+  { name: "team_library_content:read", why: "List published components and styles of a team", required: false },
+  { name: "file_versions:read", why: "Read version history", required: false },
+  { name: "folders:read", why: "List files in a folder", required: false },
 ];
 
 export type SaveResult = { ok: true; name: string } | { ok: false; message: string };

@@ -2,7 +2,7 @@
   "name": "figma-for-bob",
   "displayName": "Figma for Bob",
   "description": "Let Bob read and edit your Figma designs. Paste your Figma token once on a welcome screen; no config files.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "publisher": "jagath-jayakumar",
   "icon": "icon.png",
   "license": "Apache-2.0",
