@@ -1,0 +1,14 @@
+{
+  "name": "Bob Figma Bridge",
+  "id": "bob-figma-bridge-dev",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": ["none"],
+    "devAllowedDomains": ["ws://localhost:__PORT__"],
+    "reasoning": "Connects to the local Bob extension over loopback WebSocket."
+  }
+}

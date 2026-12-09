@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+  <body style="font: 12px -apple-system, system-ui, sans-serif; margin: 12px">
+    <div id="status">Connecting to Bob...</div>
+    <script>
+      // Relays messages between the local MCP server (WebSocket) and the plugin sandbox.
+      const WS_URL = "ws://localhost:__PORT__/bridge";
+      const statusEl = document.getElementById("status");
+      let socket;
+
+      function connect() {
+        socket = new WebSocket(WS_URL);
+        socket.onopen = () => {
+          statusEl.textContent = "Connected to Bob. You can leave this window open.";
+          parent.postMessage({ pluginMessage: { type: "ui-ready" } }, "*");
+        };
+        socket.onmessage = (event) => {
+          parent.postMessage({ pluginMessage: { type: "command", payload: JSON.parse(event.data) } }, "*");
+        };
+        socket.onclose = () => {
+          statusEl.textContent = "Disconnected. Retrying in 3s...";
+          setTimeout(connect, 3000);
+        };
+        socket.onerror = () => socket.close();
+      }
+
+      window.onmessage = (event) => {
+        const msg = event.data.pluginMessage;
+        if (!msg || !socket || socket.readyState !== WebSocket.OPEN) return;
+        if (msg.type === "response") socket.send(JSON.stringify(msg.payload));
+        if (msg.type === "hello") socket.send(JSON.stringify({ type: "hello", info: msg.info }));
+      };
+
+      connect();
+    </script>
+  </body>
+</html>

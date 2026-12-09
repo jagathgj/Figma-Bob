@@ -1,0 +1,97 @@
+{
+  "name": "figma-for-bob",
+  "displayName": "Figma for Bob",
+  "description": "Let Bob read and edit your Figma designs. Paste your Figma token once on a welcome screen; no config files.",
+  "version": "0.2.0",
+  "publisher": "jagath-jayakumar",
+  "icon": "icon.png",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jagathgj/Figma-Bob.git"
+  },
+  "private": true,
+  "engines": {
+    "vscode": "^1.106.0"
+  },
+  "categories": [
+    "Other",
+    "AI"
+  ],
+  "keywords": [
+    "figma",
+    "mcp",
+    "design",
+    "bob"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "figmaBob.setToken",
+        "title": "Set Access Token",
+        "category": "Figma for Bob"
+      },
+      {
+        "command": "figmaBob.removeToken",
+        "title": "Remove Access Token",
+        "category": "Figma for Bob"
+      },
+      {
+        "command": "figmaBob.connectBob",
+        "title": "Connect Bob to Figma",
+        "category": "Figma for Bob"
+      },
+      {
+        "command": "figmaBob.installPlugin",
+        "title": "Install Figma Plugin",
+        "category": "Figma for Bob"
+      },
+      {
+        "command": "figmaBob.showStatus",
+        "title": "Show Status",
+        "category": "Figma for Bob"
+      },
+      {
+        "command": "figmaBob.openSetupGuide",
+        "title": "Open Welcome Screen",
+        "category": "Figma for Bob"
+      }
+    ],
+    "configuration": {
+      "title": "Figma for Bob",
+      "properties": {
+        "figmaBob.port": {
+          "type": "number",
+          "default": 3055,
+          "minimum": 1024,
+          "maximum": 65535,
+          "markdownDescription": "Local port used to link Bob and the Figma plugin. Only change this if another app uses 3055. Reload the window afterwards, then run **Figma for Bob: Connect Bob to Figma** and **Install Figma Plugin** again."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node esbuild.mjs",
+    "package": "npm run typecheck && npm run build && vsce package --no-dependencies"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/node": "^2.1.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "ws": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@figma/plugin-typings": "^1.143.0",
+    "@types/node": "^26.6.11",
+    "@types/vscode": "1.106.0",
+    "@types/ws": "^8.18.2",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

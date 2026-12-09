@@ -1,0 +1,7 @@
+**
+!dist/extension.js
+!icon.png
+!plugin-template/**
+!package.json
+!README.md
+!LICENSE
