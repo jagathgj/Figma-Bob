@@ -20,8 +20,8 @@ Use the figma-bob MCP tools to handle the request the user typed after /figma-bo
    - If tokenConfigured is false, tell the user to run "Figma for Bob: Set Access Token".
    - If pluginConnected is false and the task needs the canvas, tell the user to run the Figma for Bob plugin in Figma desktop and keep its window open.
    - If the figma-bob tools are not available, tell the user to run "Figma for Bob: Connect Bob to Figma" and refresh MCP servers.
-2. Read before you change anything. Use figma_canvas_get_selection, figma_canvas_get_node or figma_get_nodes to find the right nodes.
-3. Edit with the figma_canvas_* tools, and check the result with a screenshot.
+2. Before you change anything, activate the figma-bob-canvas skill and follow it. It reads the page, picks empty space and protects existing artwork.
+3. Edit with the figma_canvas_* tools, and check the result.
 4. If no request was given, ask the user what they want to do in Figma.
 `;
 
@@ -29,6 +29,12 @@ async function installSlashCommand(): Promise<void> {
   const file = path.join(os.homedir(), ".bob", "commands", "figma-bob.md");
   await fs.mkdir(path.dirname(file), { recursive: true });
   await fs.writeFile(file, SLASH_COMMAND, "utf8");
+}
+
+async function installSkill(context: vscode.ExtensionContext): Promise<void> {
+  const target = path.join(os.homedir(), ".bob", "skills", "figma-bob-canvas", "SKILL.md");
+  await fs.mkdir(path.dirname(target), { recursive: true });
+  await fs.copyFile(vscode.Uri.joinPath(context.extensionUri, "skill", "SKILL.md").fsPath, target);
 }
 
 let hub: Hub | undefined;
@@ -87,8 +93,9 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
 
   try {
     await installSlashCommand();
+    await installSkill(context);
   } catch (error) {
-    log(`Could not add the /figma-bob command: ${error instanceof Error ? error.message : String(error)}`);
+    log(`Could not add the /figma-bob command or skill: ${error instanceof Error ? error.message : String(error)}`);
   }
 
   const register = (id: string, run: () => PromiseLike<unknown> | void): void => {

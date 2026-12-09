@@ -2,6 +2,7 @@
 !dist/extension.js
 !icon.png
 !plugin-template/**
+!skill/**
 !scripts/uninstall.js
 !package.json
 !README.md
