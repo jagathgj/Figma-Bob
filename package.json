@@ -75,6 +75,7 @@
     }
   },
   "scripts": {
+    "vscode:uninstall": "node ./scripts/uninstall.js",
     "typecheck": "tsc --noEmit",
     "build": "node esbuild.mjs",
     "package": "npm run typecheck && npm run build && vsce package --no-dependencies"
